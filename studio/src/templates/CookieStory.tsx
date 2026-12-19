@@ -34,7 +34,7 @@ const FOOTAGE = 'footage/cookie-story'
 
 // Each shot runs until the next one starts
 const shots: Shot[] = [
-  { at: 0, clip: '01-box-wrapped' },
+  { at: 0, clip: '01-tray' },
   { at: 6.9, photo: 'christmas-cookie-box/photos/box-open-sticker-fixed.jpg', focus: '50% 55%', zoom: [1.05, 1.18] },
   { at: 12.2, photo: 'christmas-cookie-box/photos/box-gift-wrapped.jpg', focus: '55% 40%', zoom: [1.0, 1.12] },
   { at: 15.8, photo: 'christmas-cookie-box/photos/box-open-sticker-fixed.jpg', focus: '38% 80%', zoom: [1.6, 2.0] },
