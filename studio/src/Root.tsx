@@ -44,6 +44,11 @@ import {
 } from './templates/BakingDay'
 import { PosterBold, type PosterBoldProps } from './templates/PosterBold'
 import { MenuCard, type MenuCardProps } from './templates/MenuCard'
+import {
+  CookieStory,
+  COOKIE_STORY_FPS,
+  COOKIE_STORY_SECONDS
+} from './templates/CookieStory'
 import { PosterSingle, type PosterSingleProps } from './templates/PosterSingle'
 import {
   SizeCarousel,
@@ -527,5 +532,12 @@ export const Root = () => (
         defaultProps={{ ...menuCardDefaults, style }}
       />
     ))}
+    <Composition
+      id="CookieStory"
+      component={CookieStory}
+      {...formats.story}
+      fps={COOKIE_STORY_FPS}
+      durationInFrames={COOKIE_STORY_SECONDS * COOKIE_STORY_FPS}
+    />
   </>
 )
