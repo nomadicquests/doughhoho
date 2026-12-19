@@ -22,7 +22,7 @@ import { cookieStoryWords, type Word } from '../data/cookieStoryWords'
 // of the voiceover.
 
 export const COOKIE_STORY_FPS = 30
-export const COOKIE_STORY_SECONDS = 85.4
+export const COOKIE_STORY_SECONDS = 83.2
 
 type Shot =
   | { at: number; clip: string }
@@ -34,7 +34,7 @@ const FOOTAGE = 'footage/cookie-story'
 // Each shot runs until the next one starts
 const shots: Shot[] = [
   { at: 0, clip: '01-tray' },
-  { at: 6.9, photo: 'christmas-cookie-box/photos/box-open-sticker-fixed.jpg', focus: '50% 55%', zoom: [1.05, 1.18] },
+  { at: 6.9, clip: '02-box-open' },
   { at: 12.2, photo: 'christmas-cookie-box/photos/box-gift-wrapped.jpg', focus: '55% 40%', zoom: [1.0, 1.12] },
   { at: 15.8, clip: '06-cane-twist' },
   { at: 18.8, clip: '07-cane-shape' },
@@ -51,16 +51,16 @@ const shots: Shot[] = [
   { at: 58.7, clip: '18-cane-hands' },
   { at: 63.5, clip: '19-cane-tray' },
   { at: 67.2, clip: '20-cran-tray-close' },
-  { at: 70.8, photo: 'christmas-cookie-box/photos/box-open-sticker-fixed.jpg', focus: '50% 55%', zoom: [1.0, 1.1] },
+  { at: 70.8, photo: 'christmas-cookie-box/photos/box-open-ribbon.jpg', focus: '50% 50%', zoom: [1.0, 1.1] },
   { at: 74.9, end: true }
 ]
 
 // A name label as each cookie is introduced
 const labels = [
-  { at: 16.4, text: 'Peppermint Candy Canes', count: '×4' },
-  { at: 24.2, text: 'Cranberry Pistachio Shortbread', count: '×2' },
-  { at: 38, text: 'Triple Ginger Snap', count: '×2' },
-  { at: 51.1, text: 'Peppermint Snow Ball', count: 'FREE' }
+  { at: 16.4, text: 'Peppermint Candy Canes' },
+  { at: 24.2, text: 'Cranberry Pistachio Shortbread' },
+  { at: 38, text: 'Triple Ginger Snap' },
+  { at: 51.1, text: 'Peppermint Snow Ball' }
 ]
 const LABEL_SECONDS = 4
 
@@ -275,56 +275,33 @@ const Captions = () => {
   )
 }
 
-const Label = ({ text, count }: { text: string; count: string }) => {
+// The cookie's name in plain white text, faded in and out
+const Label = ({ text }: { text: string }) => {
   const frame = useCurrentFrame()
   const { fps } = useVideoConfig()
-  const p = useEnter(0, 13)
+  const p = useEnter(0, 10)
   const out = interpolate(frame, [(LABEL_SECONDS - 0.4) * fps, LABEL_SECONDS * fps], [1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp'
   })
-  const free = count === 'FREE'
   return (
     <div
       style={{
         position: 'absolute',
-        top: 250,
-        left: 0,
-        right: 0,
-        display: 'flex',
-        justifyContent: 'center',
+        top: 260,
+        left: 60,
+        right: 60,
+        textAlign: 'center',
+        fontFamily: bodyFont,
+        fontWeight: 800,
+        fontSize: 64,
+        lineHeight: 1.15,
+        color: brand.colors.white,
+        textShadow: '0 2px 14px rgba(0, 0, 0, 0.65)',
         opacity: Math.min(p, out)
       }}
     >
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 20,
-          background: brand.colors.primary,
-          border: `4px solid ${brand.colors.accent}`,
-          color: brand.colors.white,
-          borderRadius: 999,
-          padding: '16px 24px 16px 40px',
-          boxShadow: '0 12px 26px rgba(0, 0, 0, 0.35)',
-          transform: `translateY(${(1 - p) * -30}px)`
-        }}
-      >
-        <span style={{ fontFamily: headingFont, fontWeight: 700, fontSize: 54 }}>{text}</span>
-        <span
-          style={{
-            background: free ? brand.colors.secondary : brand.colors.accent,
-            color: free ? brand.colors.white : brand.colors.primary,
-            fontFamily: bodyFont,
-            fontWeight: 800,
-            fontSize: 34,
-            padding: '6px 18px',
-            borderRadius: 999
-          }}
-        >
-          {count}
-        </span>
-      </div>
+      {text}
     </div>
   )
 }
@@ -368,7 +345,7 @@ export const CookieStory = () => {
       </Sequence>
       {labels.map((l) => (
         <Sequence key={l.text} from={f(l.at)} durationInFrames={f(LABEL_SECONDS)}>
-          <Label text={l.text} count={l.count} />
+          <Label text={l.text} />
         </Sequence>
       ))}
       <Captions />

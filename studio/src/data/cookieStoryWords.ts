@@ -1,6 +1,6 @@
 // Word timings of the cookie box voiceover, from a transcription, with
-// small fixes: Milo, WhatsApp, DM, and "offer pickup" where the take says
-// "order pick up".
+// small fixes: Milo, WhatsApp, DM. Times are for the edited voiceover, which
+// leaves out the butter cookie section and the pickup and delivery line.
 export type Word = { w: string; s: number; e: number }
 
 export const cookieStoryWords: Word[] = [
@@ -211,11 +211,6 @@ export const cookieStoryWords: Word[] = [
   { w: 'just', s: 78.9, e: 79.34 },
   { w: 'DM', s: 79.34, e: 79.72 },
   { w: 'us.', s: 79.72, e: 80.06 },
-  { w: 'We', s: 80.5, e: 80.62 },
-  { w: 'offer', s: 80.62, e: 80.94 },
-  { w: 'pickup', s: 80.94, e: 81.18 },
-  { w: 'and', s: 81.38, e: 81.64 },
-  { w: 'delivery.', s: 81.64, e: 82.02 },
-  { w: 'Happy', s: 82.6, e: 82.72 },
-  { w: 'holidays!', s: 82.72, e: 83.18 }
+  { w: 'Happy', s: 80.4, e: 80.52 },
+  { w: 'holidays!', s: 80.52, e: 80.98 }
 ]
