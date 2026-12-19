@@ -22,12 +22,11 @@ import { cookieStoryWords, type Word } from '../data/cookieStoryWords'
 // of the voiceover.
 
 export const COOKIE_STORY_FPS = 30
-export const COOKIE_STORY_SECONDS = 99
+export const COOKIE_STORY_SECONDS = 85.4
 
 type Shot =
   | { at: number; clip: string }
   | { at: number; photo: string; focus: string; zoom: [number, number] }
-  | { at: number; cutout: string }
   | { at: number; end: true }
 
 const FOOTAGE = 'footage/cookie-story'
@@ -37,38 +36,35 @@ const shots: Shot[] = [
   { at: 0, clip: '01-tray' },
   { at: 6.9, photo: 'christmas-cookie-box/photos/box-open-sticker-fixed.jpg', focus: '50% 55%', zoom: [1.05, 1.18] },
   { at: 12.2, photo: 'christmas-cookie-box/photos/box-gift-wrapped.jpg', focus: '55% 40%', zoom: [1.0, 1.12] },
-  { at: 15.8, photo: 'christmas-cookie-box/photos/box-open-sticker-fixed.jpg', focus: '38% 80%', zoom: [1.6, 2.0] },
-  { at: 22.3, cutout: 'christmas-cookie-box/cutouts/butter-cookie.webp' },
-  { at: 29.4, clip: '06-cane-twist' },
-  { at: 32.4, clip: '07-cane-shape' },
-  { at: 35.0, clip: '08-cane-close' },
-  { at: 36.8, clip: '09-cran-slice' },
-  { at: 40.4, clip: '10-cran-tray' },
-  { at: 44.0, clip: '11-cran-outdoor' },
-  { at: 48.4, clip: '12-ginger-ball' },
-  { at: 51.6, clip: '13-ginger-sugar' },
-  { at: 55.2, clip: '14-ginger-hand' },
-  { at: 58.6, clip: '15-ginger-baked' },
-  { at: 63.3, clip: '16-snowball-sugar' },
-  { at: 70.0, clip: '17-snowball-close' },
-  { at: 72.3, clip: '18-cane-hands' },
-  { at: 77.1, clip: '19-cane-tray' },
-  { at: 80.8, clip: '20-cran-tray-close' },
-  { at: 84.4, photo: 'christmas-cookie-box/photos/box-open-sticker-fixed.jpg', focus: '50% 55%', zoom: [1.0, 1.1] },
-  { at: 88.5, end: true }
+  { at: 15.8, clip: '06-cane-twist' },
+  { at: 18.8, clip: '07-cane-shape' },
+  { at: 21.4, clip: '08-cane-close' },
+  { at: 23.2, clip: '09-cran-slice' },
+  { at: 26.8, clip: '10-cran-tray' },
+  { at: 30.4, clip: '11-cran-outdoor' },
+  { at: 34.8, clip: '12-ginger-ball' },
+  { at: 38, clip: '13-ginger-sugar' },
+  { at: 41.6, clip: '14-ginger-hand' },
+  { at: 45, clip: '15-ginger-baked' },
+  { at: 49.7, clip: '16-snowball-sugar' },
+  { at: 56.4, clip: '17-snowball-close' },
+  { at: 58.7, clip: '18-cane-hands' },
+  { at: 63.5, clip: '19-cane-tray' },
+  { at: 67.2, clip: '20-cran-tray-close' },
+  { at: 70.8, photo: 'christmas-cookie-box/photos/box-open-sticker-fixed.jpg', focus: '50% 55%', zoom: [1.0, 1.1] },
+  { at: 74.9, end: true }
 ]
 
 // A name label as each cookie is introduced
 const labels = [
-  { at: 16.8, text: 'Danish Butter Cookies', count: '×4' },
-  { at: 30.0, text: 'Peppermint Candy Canes', count: '×4' },
-  { at: 37.8, text: 'Cranberry Pistachio Shortbread', count: '×2' },
-  { at: 51.6, text: 'Triple Ginger Snap', count: '×2' },
-  { at: 64.7, text: 'Peppermint Snow Ball', count: 'FREE' }
+  { at: 16.4, text: 'Peppermint Candy Canes', count: '×4' },
+  { at: 24.2, text: 'Cranberry Pistachio Shortbread', count: '×2' },
+  { at: 38, text: 'Triple Ginger Snap', count: '×2' },
+  { at: 51.1, text: 'Peppermint Snow Ball', count: 'FREE' }
 ]
 const LABEL_SECONDS = 4
 
-const CAPTIONS_END = 88.5
+const CAPTIONS_END = 74.9
 
 const PhotoShot = ({
   photo,
@@ -94,28 +90,6 @@ const PhotoShot = ({
           transform: `scale(${z})`,
           transformOrigin: focus,
           filter: 'contrast(1.08) saturate(1.15)'
-        }}
-      />
-    </AbsoluteFill>
-  )
-}
-
-// The butter cookie, cut out, slowly turning on red gingham
-const CutoutShot = ({ cutout }: { cutout: string }) => {
-  const frame = useCurrentFrame()
-  const { durationInFrames } = useVideoConfig()
-  const drop = useEnter(0, 12)
-  const turn = interpolate(frame, [0, durationInFrames], [-8, 10])
-  return (
-    <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center' }}>
-      <GinghamBackground theme="red" />
-      <GoldFlecks color={brand.colors.white} />
-      <Img
-        src={staticFile(`menu/${cutout}`)}
-        style={{
-          width: 760,
-          transform: `translateY(${(1 - drop) * -900 - 120}px) rotate(${turn}deg)`,
-          filter: 'drop-shadow(0 30px 30px rgba(0, 0, 0, 0.4))'
         }}
       />
     </AbsoluteFill>
@@ -364,7 +338,6 @@ const ShotView = ({ shot }: { shot: Shot }) => {
     )
   }
   if ('photo' in shot) return <PhotoShot {...shot} />
-  if ('cutout' in shot) return <CutoutShot cutout={shot.cutout} />
   return <EndCard />
 }
 
